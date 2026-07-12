@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow read access to categories, menu items, and tables for anyone
+    match /categories/{document} {
+      allow read: if true;
+      allow write: if true; // In production, restrict to authenticated admin
+    }
+    match /menuItems/{document} {
+      allow read: if true;
+      allow write: if true;
+    }
+    match /tables/{document} {
+      allow read: if true;
+      allow write: if true;
+    }
+    
+    // Allow read/write access to orders for anyone (so clients can order and track, admins can update)
+    match /orders/{document} {
+      allow read, write: if true;
+    }
+    
+    // Default fallback
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

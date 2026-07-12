@@ -1,0 +1,8 @@
+{
+  "name": "Koffee Hub Sunwal",
+  "description": "Professional full-stack Cafe Management System for Koffee Hub Sunwal featuring Customer QR Table self-ordering, interactive multi-option payments, home delivery, automated billing invoices, kitchen/reception order display, and powerful analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
